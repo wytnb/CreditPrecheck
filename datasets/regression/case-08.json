@@ -1,0 +1,102 @@
+{
+  "case_id": "RG-008",
+  "description": "The buyer is listed on the blacklist and should cause rejection.",
+  "application": {
+    "application_id": "APP-REG-008",
+    "supplier_id": "SUP-STD-008",
+    "buyer_id": "BUY-BLK-008",
+    "order_id": "ORD-REG-008",
+    "shipment_id": "SHP-REG-008",
+    "receivable_id": "RCV-REG-008",
+    "requested_amount": 47000,
+    "submitted_at": "2025-03-11T13:15:00+08:00",
+    "contract_check": {
+      "contract_id": "CTR-REG-008",
+      "assignment_allowed": true,
+      "payment_term_days": 45,
+      "has_dispute_clause": true,
+      "notes": "Buyer-side blacklist hit."
+    }
+  },
+  "fixtures": {
+    "supplier_profile": {
+      "supplier_id": "SUP-STD-008",
+      "supplier_name": "North Shore Plastics",
+      "tier": "STANDARD",
+      "historical_fulfillment_rate": 0.92,
+      "historical_default_count": 0,
+      "active_since": "2022-01-10"
+    },
+    "buyer_profile": {
+      "buyer_id": "BUY-BLK-008",
+      "buyer_name": "Blackstone Trading",
+      "credit_rating": "BB-",
+      "registered_since": "2019-04-17"
+    },
+    "order_record": {
+      "order_id": "ORD-REG-008",
+      "supplier_id": "SUP-STD-008",
+      "buyer_id": "BUY-BLK-008",
+      "order_amount": 61000,
+      "order_date": "2025-02-26",
+      "status": "CONFIRMED",
+      "is_authentic": true
+    },
+    "logistics_record": {
+      "shipment_id": "SHP-REG-008",
+      "order_id": "ORD-REG-008",
+      "status": "DELIVERED",
+      "carrier_name": "SkyCargo",
+      "last_event_at": "2025-03-01T12:30:00+08:00",
+      "signed_at": "2025-03-01T13:00:00+08:00",
+      "consignee_name": "Blackstone Trading Receiving"
+    },
+    "acceptance_record": {
+      "acceptance_id": "ACC-REG-008",
+      "order_id": "ORD-REG-008",
+      "status": "ACCEPTED",
+      "accepted_at": "2025-03-02T09:30:00+08:00",
+      "notes": "Operational records are fine, but buyer blacklist overrides."
+    },
+    "receivable_record": {
+      "receivable_id": "RCV-REG-008",
+      "order_id": "ORD-REG-008",
+      "supplier_id": "SUP-STD-008",
+      "buyer_id": "BUY-BLK-008",
+      "invoice_amount": 61000,
+      "due_date": "2025-06-05",
+      "status": "OPEN",
+      "financed_amount": 0
+    },
+    "blacklist_entry": {
+      "entity_type": "buyer",
+      "entity_id": "BUY-BLK-008",
+      "listed": true,
+      "reason": "Fraud and repayment default history."
+    }
+  },
+  "expected": {
+    "decision": "REJECTED",
+    "reason_codes": [
+      "BLACKLISTED_BUYER"
+    ],
+    "evidence_sources": [
+      {
+        "source_type": "blacklist",
+        "source_id": "BUY-BLK-008",
+        "field": "listed",
+        "operator": "eq",
+        "expected": true,
+        "note": "Buyer is blacklisted."
+      },
+      {
+        "source_type": "buyer",
+        "source_id": "BUY-BLK-008",
+        "field": "credit_rating",
+        "operator": "eq",
+        "expected": "BB-",
+        "note": "Low-quality buyer profile reinforces the blacklist hit."
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+### DEC-<NNN> <TITLE>
+- 状态：Proposed / Accepted / Superseded / Deprecated
+- 日期：`<YYYY-MM-DD>`
+- 背景：`<WHY_THIS_DECISION_EXISTS>`
+- 决策：`<WHAT_WAS_CHOSEN>`
+- 影响：
+  - `<IMPACT_1>`
+  - `<IMPACT_2>`
+- 备选方案：
+  - `<ALTERNATIVE_1>`
+  - `<ALTERNATIVE_2>`

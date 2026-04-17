@@ -1,0 +1,96 @@
+{
+  "case_id": "RG-007",
+  "description": "The receivable is past due, so financing should be rejected.",
+  "application": {
+    "application_id": "APP-REG-007",
+    "supplier_id": "SUP-STD-007",
+    "buyer_id": "BUY-STD-007",
+    "order_id": "ORD-REG-007",
+    "shipment_id": "SHP-REG-007",
+    "receivable_id": "RCV-REG-007",
+    "requested_amount": 51000,
+    "submitted_at": "2025-03-10T10:05:00+08:00",
+    "contract_check": {
+      "contract_id": "CTR-REG-007",
+      "assignment_allowed": true,
+      "payment_term_days": 30,
+      "has_dispute_clause": true,
+      "notes": "The receivable is already overdue."
+    }
+  },
+  "fixtures": {
+    "supplier_profile": {
+      "supplier_id": "SUP-STD-007",
+      "supplier_name": "Pioneer Metalworks",
+      "tier": "STANDARD",
+      "historical_fulfillment_rate": 0.87,
+      "historical_default_count": 1,
+      "active_since": "2021-06-21"
+    },
+    "buyer_profile": {
+      "buyer_id": "BUY-STD-007",
+      "buyer_name": "Atlas Mining Equipment",
+      "credit_rating": "BBB",
+      "registered_since": "2018-03-14"
+    },
+    "order_record": {
+      "order_id": "ORD-REG-007",
+      "supplier_id": "SUP-STD-007",
+      "buyer_id": "BUY-STD-007",
+      "order_amount": 76000,
+      "order_date": "2025-01-20",
+      "status": "CONFIRMED",
+      "is_authentic": true
+    },
+    "logistics_record": {
+      "shipment_id": "SHP-REG-007",
+      "order_id": "ORD-REG-007",
+      "status": "DELIVERED",
+      "carrier_name": "Linehaul Pro",
+      "last_event_at": "2025-01-25T15:20:00+08:00",
+      "signed_at": "2025-01-25T16:00:00+08:00",
+      "consignee_name": "Atlas Mining Equipment Receiving"
+    },
+    "acceptance_record": {
+      "acceptance_id": "ACC-REG-007",
+      "order_id": "ORD-REG-007",
+      "status": "ACCEPTED",
+      "accepted_at": "2025-01-26T10:00:00+08:00",
+      "notes": "Invoice remained unpaid beyond due date."
+    },
+    "receivable_record": {
+      "receivable_id": "RCV-REG-007",
+      "order_id": "ORD-REG-007",
+      "supplier_id": "SUP-STD-007",
+      "buyer_id": "BUY-STD-007",
+      "invoice_amount": 76000,
+      "due_date": "2025-03-01",
+      "status": "OVERDUE",
+      "financed_amount": 0
+    }
+  },
+  "expected": {
+    "decision": "REJECTED",
+    "reason_codes": [
+      "RECEIVABLE_OVERDUE"
+    ],
+    "evidence_sources": [
+      {
+        "source_type": "receivable",
+        "source_id": "RCV-REG-007",
+        "field": "status",
+        "operator": "eq",
+        "expected": "OVERDUE",
+        "note": "Past-due receivable is not financeable."
+      },
+      {
+        "source_type": "receivable",
+        "source_id": "RCV-REG-007",
+        "field": "due_date",
+        "operator": "lt",
+        "expected": "2025-03-10",
+        "note": "The due date is before the submission date."
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+### <YYYY-MM-DD> - <CHANGE_TITLE>
+- 类型：`<BOOTSTRAP / FEATURE / BUGFIX / REFACTOR / UPGRADE / INCIDENT>`
+- 变化：
+  - `<CHANGE_1>`
+  - `<CHANGE_2>`
+- 影响：
+  - `<IMPACT_1>`
+  - `<IMPACT_2>`
+- 关联文档：
+  - `<DOC_LINK_1>`
+  - `<DOC_LINK_2>`

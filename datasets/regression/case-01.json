@@ -1,0 +1,120 @@
+{
+  "case_id": "RG-001",
+  "description": "All core documents and logistics evidence are consistent and complete.",
+  "application": {
+    "application_id": "APP-REG-001",
+    "supplier_id": "SUP-CORE-001",
+    "buyer_id": "BUY-CORE-001",
+    "order_id": "ORD-REG-001",
+    "shipment_id": "SHP-REG-001",
+    "receivable_id": "RCV-REG-001",
+    "requested_amount": 80000,
+    "submitted_at": "2025-03-03T10:15:00+08:00",
+    "contract_check": {
+      "contract_id": "CTR-REG-001",
+      "assignment_allowed": true,
+      "payment_term_days": 60,
+      "has_dispute_clause": true,
+      "notes": "Standard assignment clause with normal payment term."
+    }
+  },
+  "fixtures": {
+    "supplier_profile": {
+      "supplier_id": "SUP-CORE-001",
+      "supplier_name": "Sunrise Precision Parts",
+      "tier": "CORE",
+      "historical_fulfillment_rate": 0.98,
+      "historical_default_count": 0,
+      "active_since": "2021-01-12"
+    },
+    "buyer_profile": {
+      "buyer_id": "BUY-CORE-001",
+      "buyer_name": "Aurora Manufacturing Group",
+      "credit_rating": "AAA",
+      "registered_since": "2019-06-20"
+    },
+    "order_record": {
+      "order_id": "ORD-REG-001",
+      "supplier_id": "SUP-CORE-001",
+      "buyer_id": "BUY-CORE-001",
+      "order_amount": 120000,
+      "order_date": "2025-02-14",
+      "status": "CONFIRMED",
+      "is_authentic": true
+    },
+    "logistics_record": {
+      "shipment_id": "SHP-REG-001",
+      "order_id": "ORD-REG-001",
+      "status": "DELIVERED",
+      "carrier_name": "BlueRoute Logistics",
+      "last_event_at": "2025-02-18T08:30:00+08:00",
+      "signed_at": "2025-02-18T11:00:00+08:00",
+      "consignee_name": "Aurora Manufacturing Group Receiving"
+    },
+    "acceptance_record": {
+      "acceptance_id": "ACC-REG-001",
+      "order_id": "ORD-REG-001",
+      "status": "ACCEPTED",
+      "accepted_at": "2025-02-19T15:30:00+08:00",
+      "notes": "Goods accepted with no exception."
+    },
+    "receivable_record": {
+      "receivable_id": "RCV-REG-001",
+      "order_id": "ORD-REG-001",
+      "supplier_id": "SUP-CORE-001",
+      "buyer_id": "BUY-CORE-001",
+      "invoice_amount": 120000,
+      "due_date": "2025-04-30",
+      "status": "OPEN",
+      "financed_amount": 0
+    }
+  },
+  "expected": {
+    "decision": "APPROVE_RECOMMENDED",
+    "reason_codes": [
+      "READY_FOR_APPROVAL"
+    ],
+    "evidence_sources": [
+      {
+        "source_type": "supplier",
+        "source_id": "SUP-CORE-001",
+        "field": "historical_fulfillment_rate",
+        "operator": "gte",
+        "expected": 0.95,
+        "note": "Supplier fulfillment performance is strong."
+      },
+      {
+        "source_type": "order",
+        "source_id": "ORD-REG-001",
+        "field": "is_authentic",
+        "operator": "eq",
+        "expected": true,
+        "note": "Core enterprise order is authentic."
+      },
+      {
+        "source_type": "logistics",
+        "source_id": "SHP-REG-001",
+        "field": "status",
+        "operator": "eq",
+        "expected": "DELIVERED",
+        "note": "Shipment has completed delivery."
+      },
+      {
+        "source_type": "acceptance",
+        "source_id": "ACC-REG-001",
+        "field": "status",
+        "operator": "eq",
+        "expected": "ACCEPTED",
+        "note": "Acceptance was completed."
+      },
+      {
+        "source_type": "contract",
+        "source_id": "CTR-REG-001",
+        "field": "assignment_allowed",
+        "operator": "eq",
+        "expected": true,
+        "note": "Receivable assignment is permitted."
+      }
+    ]
+  }
+}

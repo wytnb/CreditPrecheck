@@ -1,0 +1,105 @@
+{
+  "case_id": "RG-002",
+  "description": "Order is authentic but logistics evidence is missing and acceptance is still pending.",
+  "application": {
+    "application_id": "APP-REG-002",
+    "supplier_id": "SUP-STD-002",
+    "buyer_id": "BUY-STD-002",
+    "order_id": "ORD-REG-002",
+    "shipment_id": "SHP-REG-002",
+    "receivable_id": "RCV-REG-002",
+    "requested_amount": 55000,
+    "submitted_at": "2025-03-05T09:00:00+08:00",
+    "contract_check": {
+      "contract_id": "CTR-REG-002",
+      "assignment_allowed": true,
+      "payment_term_days": 45,
+      "has_dispute_clause": true,
+      "notes": "Normal contract, but logistics data has not arrived."
+    }
+  },
+  "fixtures": {
+    "supplier_profile": {
+      "supplier_id": "SUP-STD-002",
+      "supplier_name": "Horizon Industrial Supply",
+      "tier": "STANDARD",
+      "historical_fulfillment_rate": 0.91,
+      "historical_default_count": 0,
+      "active_since": "2022-03-09"
+    },
+    "buyer_profile": {
+      "buyer_id": "BUY-STD-002",
+      "buyer_name": "Northwind Components",
+      "credit_rating": "A",
+      "registered_since": "2020-08-11"
+    },
+    "order_record": {
+      "order_id": "ORD-REG-002",
+      "supplier_id": "SUP-STD-002",
+      "buyer_id": "BUY-STD-002",
+      "order_amount": 72000,
+      "order_date": "2025-02-20",
+      "status": "CONFIRMED",
+      "is_authentic": true
+    },
+    "logistics_record": {
+      "shipment_id": "SHP-REG-002",
+      "order_id": "ORD-REG-002",
+      "status": "MISSING",
+      "carrier_name": "Unconfirmed Carrier",
+      "last_event_at": "2025-02-20T10:00:00+08:00",
+      "signed_at": null,
+      "consignee_name": null
+    },
+    "acceptance_record": {
+      "acceptance_id": "ACC-REG-002",
+      "order_id": "ORD-REG-002",
+      "status": "PENDING",
+      "accepted_at": null,
+      "notes": "Waiting for logistics confirmation."
+    },
+    "receivable_record": {
+      "receivable_id": "RCV-REG-002",
+      "order_id": "ORD-REG-002",
+      "supplier_id": "SUP-STD-002",
+      "buyer_id": "BUY-STD-002",
+      "invoice_amount": 72000,
+      "due_date": "2025-05-20",
+      "status": "OPEN",
+      "financed_amount": 0
+    }
+  },
+  "expected": {
+    "decision": "MANUAL_REVIEW_RECOMMENDED",
+    "reason_codes": [
+      "LOGISTICS_MISSING",
+      "DATA_INCONSISTENT"
+    ],
+    "evidence_sources": [
+      {
+        "source_type": "logistics",
+        "source_id": "SHP-REG-002",
+        "field": "status",
+        "operator": "eq",
+        "expected": "MISSING",
+        "note": "Shipment tracking is absent."
+      },
+      {
+        "source_type": "acceptance",
+        "source_id": "ACC-REG-002",
+        "field": "status",
+        "operator": "eq",
+        "expected": "PENDING",
+        "note": "Acceptance has not been completed."
+      },
+      {
+        "source_type": "order",
+        "source_id": "ORD-REG-002",
+        "field": "is_authentic",
+        "operator": "eq",
+        "expected": true,
+        "note": "The order itself is not flagged as fake."
+      }
+    ]
+  }
+}

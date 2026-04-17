@@ -1,0 +1,30 @@
+[
+  {
+    "doc_id": "CPOL-001",
+    "path": "rag/knowledge/credit-policies.md",
+    "title": "授信政策总则",
+    "tags": ["credit-policy", "approval", "risk-control"],
+    "summary": "供应链金融预审的总规则，定义三态结论的适用边界、复核触发条件和拒绝红线。"
+  },
+  {
+    "doc_id": "RULE-001",
+    "path": "rag/knowledge/approval-rules.md",
+    "title": "审批规则库",
+    "tags": ["approval-rules", "reason-codes", "decision-engine"],
+    "summary": "围绕订单、物流、验收、应收、合同和历史履约的确定性审批规则集合。"
+  },
+  {
+    "doc_id": "FRAUD-001",
+    "path": "rag/knowledge/fraud-cases.md",
+    "title": "欺诈案例库",
+    "tags": ["fraud-cases", "duplicate-financing", "signature-fraud"],
+    "summary": "覆盖伪造签收、重复融资、买方不一致、时序异常和黑名单命中的典型欺诈模式。"
+  },
+  {
+    "doc_id": "CLAUSE-001",
+    "path": "rag/knowledge/contract-clauses.md",
+    "title": "合同条款库",
+    "tags": ["contract-clauses", "assignment", "payment-terms"],
+    "summary": "用于识别应收账款转让限制、付款期限风险、争议条款和其他合同约束的条款知识库。"
+  }
+]

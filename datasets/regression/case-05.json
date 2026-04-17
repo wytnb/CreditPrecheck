@@ -1,0 +1,96 @@
+{
+  "case_id": "RG-005",
+  "description": "Contract terms explicitly prohibit receivable assignment.",
+  "application": {
+    "application_id": "APP-REG-005",
+    "supplier_id": "SUP-STD-005",
+    "buyer_id": "BUY-STD-005",
+    "order_id": "ORD-REG-005",
+    "shipment_id": "SHP-REG-005",
+    "receivable_id": "RCV-REG-005",
+    "requested_amount": 40000,
+    "submitted_at": "2025-03-08T14:00:00+08:00",
+    "contract_check": {
+      "contract_id": "CTR-REG-005",
+      "assignment_allowed": false,
+      "payment_term_days": 45,
+      "has_dispute_clause": true,
+      "notes": "Assignment is prohibited by the original contract."
+    }
+  },
+  "fixtures": {
+    "supplier_profile": {
+      "supplier_id": "SUP-STD-005",
+      "supplier_name": "Everline Components",
+      "tier": "STANDARD",
+      "historical_fulfillment_rate": 0.89,
+      "historical_default_count": 1,
+      "active_since": "2021-04-04"
+    },
+    "buyer_profile": {
+      "buyer_id": "BUY-STD-005",
+      "buyer_name": "Summit Robotics",
+      "credit_rating": "A",
+      "registered_since": "2020-11-12"
+    },
+    "order_record": {
+      "order_id": "ORD-REG-005",
+      "supplier_id": "SUP-STD-005",
+      "buyer_id": "BUY-STD-005",
+      "order_amount": 54000,
+      "order_date": "2025-02-19",
+      "status": "CONFIRMED",
+      "is_authentic": true
+    },
+    "logistics_record": {
+      "shipment_id": "SHP-REG-005",
+      "order_id": "ORD-REG-005",
+      "status": "DELIVERED",
+      "carrier_name": "RoadNet",
+      "last_event_at": "2025-02-23T13:00:00+08:00",
+      "signed_at": "2025-02-23T13:25:00+08:00",
+      "consignee_name": "Summit Robotics Receiving"
+    },
+    "acceptance_record": {
+      "acceptance_id": "ACC-REG-005",
+      "order_id": "ORD-REG-005",
+      "status": "ACCEPTED",
+      "accepted_at": "2025-02-24T10:00:00+08:00",
+      "notes": "Operationally clean, but contract blocks assignment."
+    },
+    "receivable_record": {
+      "receivable_id": "RCV-REG-005",
+      "order_id": "ORD-REG-005",
+      "supplier_id": "SUP-STD-005",
+      "buyer_id": "BUY-STD-005",
+      "invoice_amount": 54000,
+      "due_date": "2025-05-12",
+      "status": "OPEN",
+      "financed_amount": 0
+    }
+  },
+  "expected": {
+    "decision": "REJECTED",
+    "reason_codes": [
+      "CONTRACT_ASSIGNMENT_PROHIBITED"
+    ],
+    "evidence_sources": [
+      {
+        "source_type": "contract",
+        "source_id": "CTR-REG-005",
+        "field": "assignment_allowed",
+        "operator": "eq",
+        "expected": false,
+        "note": "The assignment clause is prohibited."
+      },
+      {
+        "source_type": "acceptance",
+        "source_id": "ACC-REG-005",
+        "field": "status",
+        "operator": "eq",
+        "expected": "ACCEPTED",
+        "note": "Business operations otherwise appear complete."
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+source_doc_id: RULE-001
+source_path: rag/knowledge/approval-rules.md
+chunks:
+  - chunk_id: RULE-001-01
+    heading: 订单真实性规则
+    summary: 订单不存在、状态异常和买方不一致的确定性规则。
+    tags: [order, authenticity]
+    evidence_focus: 用于解释交易链路的真实性判断。
+  - chunk_id: RULE-001-02
+    heading: 物流与签收规则
+    summary: 物流缺失、异常签收、验收缺失和验收拒绝的规则。
+    tags: [logistics, acceptance]
+    evidence_focus: 用于解释货物流转是否闭环。
+  - chunk_id: RULE-001-03
+    heading: 应收账款规则
+    summary: 重复融资、逾期和争议账款的风险规则。
+    tags: [receivable, duplicate-financing]
+    evidence_focus: 用于解释债权资产是否可融资。
+  - chunk_id: RULE-001-04
+    heading: 合同规则
+    summary: 转让限制与付款条款风险规则。
+    tags: [contract, assignment]
+    evidence_focus: 用于解释合同是否支持应收转让。
+  - chunk_id: RULE-001-05
+    heading: 历史履约与正向结论
+    summary: 履约表现、政策升级与最终通过条件。
+    tags: [performance, approval]
+    evidence_focus: 用于解释为什么可以进入授信审批。

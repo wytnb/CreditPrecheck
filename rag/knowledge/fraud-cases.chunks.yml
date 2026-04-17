@@ -1,0 +1,28 @@
+source_doc_id: FRAUD-001
+source_path: rag/knowledge/fraud-cases.md
+chunks:
+  - chunk_id: FRAUD-001-01
+    heading: 伪造签收
+    summary: 签收时间、签收人和物流状态之间的矛盾模式。
+    tags: [signature-fraud, logistics]
+    evidence_focus: 用于识别伪造收货或倒签收。
+  - chunk_id: FRAUD-001-02
+    heading: 重复融资
+    summary: 同一应收账款多次融资或同票据重复提交的模式。
+    tags: [duplicate-financing, invoice]
+    evidence_focus: 用于命中重复融资强拒绝。
+  - chunk_id: FRAUD-001-03
+    heading: 买方不一致
+    summary: 订单、合同与融资申请买方不一致的模式。
+    tags: [buyer-mismatch, identity]
+    evidence_focus: 用于识别主体错配。
+  - chunk_id: FRAUD-001-04
+    heading: 物流与验收倒挂
+    summary: 时间线异常导致的事实冲突模式。
+    tags: [timeline, inconsistency]
+    evidence_focus: 用于识别时序不一致。
+  - chunk_id: FRAUD-001-05
+    heading: 黑名单与限制性条款
+    summary: 黑名单命中和限制性合同条款隐匿的模式。
+    tags: [blacklist, contract-risk]
+    evidence_focus: 用于识别硬拒绝信号。

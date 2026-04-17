@@ -1,0 +1,96 @@
+{
+  "case_id": "RG-004",
+  "description": "Delivery is complete, but the acceptance record is still pending.",
+  "application": {
+    "application_id": "APP-REG-004",
+    "supplier_id": "SUP-CORE-004",
+    "buyer_id": "BUY-CORE-004",
+    "order_id": "ORD-REG-004",
+    "shipment_id": "SHP-REG-004",
+    "receivable_id": "RCV-REG-004",
+    "requested_amount": 62000,
+    "submitted_at": "2025-03-07T11:45:00+08:00",
+    "contract_check": {
+      "contract_id": "CTR-REG-004",
+      "assignment_allowed": true,
+      "payment_term_days": 60,
+      "has_dispute_clause": true,
+      "notes": "Delivery finished but acceptance is not recorded yet."
+    }
+  },
+  "fixtures": {
+    "supplier_profile": {
+      "supplier_id": "SUP-CORE-004",
+      "supplier_name": "Vertex Automation",
+      "tier": "CORE",
+      "historical_fulfillment_rate": 0.97,
+      "historical_default_count": 0,
+      "active_since": "2020-05-08"
+    },
+    "buyer_profile": {
+      "buyer_id": "BUY-CORE-004",
+      "buyer_name": "BluePeak Equipment",
+      "credit_rating": "A+",
+      "registered_since": "2018-09-19"
+    },
+    "order_record": {
+      "order_id": "ORD-REG-004",
+      "supplier_id": "SUP-CORE-004",
+      "buyer_id": "BUY-CORE-004",
+      "order_amount": 95000,
+      "order_date": "2025-02-18",
+      "status": "CONFIRMED",
+      "is_authentic": true
+    },
+    "logistics_record": {
+      "shipment_id": "SHP-REG-004",
+      "order_id": "ORD-REG-004",
+      "status": "DELIVERED",
+      "carrier_name": "SwiftHaul",
+      "last_event_at": "2025-02-22T09:00:00+08:00",
+      "signed_at": "2025-02-22T09:35:00+08:00",
+      "consignee_name": "BluePeak Equipment Receiving"
+    },
+    "acceptance_record": {
+      "acceptance_id": "ACC-REG-004",
+      "order_id": "ORD-REG-004",
+      "status": "PENDING",
+      "accepted_at": null,
+      "notes": "Acceptance department has not closed the record."
+    },
+    "receivable_record": {
+      "receivable_id": "RCV-REG-004",
+      "order_id": "ORD-REG-004",
+      "supplier_id": "SUP-CORE-004",
+      "buyer_id": "BUY-CORE-004",
+      "invoice_amount": 95000,
+      "due_date": "2025-05-30",
+      "status": "OPEN",
+      "financed_amount": 0
+    }
+  },
+  "expected": {
+    "decision": "MANUAL_REVIEW_RECOMMENDED",
+    "reason_codes": [
+      "ACCEPTANCE_PENDING"
+    ],
+    "evidence_sources": [
+      {
+        "source_type": "logistics",
+        "source_id": "SHP-REG-004",
+        "field": "status",
+        "operator": "eq",
+        "expected": "DELIVERED",
+        "note": "Delivery is complete."
+      },
+      {
+        "source_type": "acceptance",
+        "source_id": "ACC-REG-004",
+        "field": "status",
+        "operator": "eq",
+        "expected": "PENDING",
+        "note": "Acceptance is still pending."
+      }
+    ]
+  }
+}

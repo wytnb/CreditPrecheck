@@ -1,0 +1,62 @@
+[
+  {
+    "receivable_id": "REC-001",
+    "order_id": "ORD-001",
+    "supplier_id": "SUP-001",
+    "buyer_id": "BUY-001",
+    "invoice_amount": 128000,
+    "due_date": "2026-05-15",
+    "status": "OPEN",
+    "financed_amount": 0
+  },
+  {
+    "receivable_id": "REC-002",
+    "order_id": "ORD-002",
+    "supplier_id": "SUP-002",
+    "buyer_id": "BUY-001",
+    "invoice_amount": 86000,
+    "due_date": "2026-04-10",
+    "status": "OPEN",
+    "financed_amount": 0
+  },
+  {
+    "receivable_id": "REC-003",
+    "order_id": "ORD-003",
+    "supplier_id": "SUP-001",
+    "buyer_id": "BUY-002",
+    "invoice_amount": 43000,
+    "due_date": "2026-05-01",
+    "status": "OPEN",
+    "financed_amount": 0
+  },
+  {
+    "receivable_id": "REC-004",
+    "order_id": "ORD-004",
+    "supplier_id": "SUP-002",
+    "buyer_id": "BUY-002",
+    "invoice_amount": 178000,
+    "due_date": "2026-03-10",
+    "status": "OVERDUE",
+    "financed_amount": 0
+  },
+  {
+    "receivable_id": "REC-005",
+    "order_id": "ORD-005",
+    "supplier_id": "SUP-003",
+    "buyer_id": "BUY-001",
+    "invoice_amount": 92000,
+    "due_date": "2026-04-25",
+    "status": "FINANCED",
+    "financed_amount": 92000
+  },
+  {
+    "receivable_id": "REC-006",
+    "order_id": "ORD-006",
+    "supplier_id": "SUP-001",
+    "buyer_id": "BUY-003",
+    "invoice_amount": 64000,
+    "due_date": "2026-05-20",
+    "status": "DISPUTED",
+    "financed_amount": 0
+  }
+]

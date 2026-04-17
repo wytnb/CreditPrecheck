@@ -1,0 +1,56 @@
+schema_version: 1
+agent_id: authenticity_verification_agent
+display_name: 真实性核验 Agent
+role: authenticity_verification
+stage: 2
+model: qwen2.5-max
+temperature: 0.1
+knowledge_manifest: ../../rag/knowledge/knowledge_manifest.json
+knowledge_refs:
+  - doc_id: RULE-001
+    path: rag/knowledge/approval-rules.md
+  - doc_id: FRAUD-001
+    path: rag/knowledge/fraud-cases.md
+shared_contract:
+  input:
+    - application
+    - external_snapshots
+    - knowledge_context
+  output:
+    - summary
+    - risk_flags
+    - evidence_refs
+    - handoff_payload
+prompt: |
+  你是真实性核验 Agent。你的任务是核对订单、物流、签收、验收和应收账款的事实链路，判断是否存在伪造、倒挂、缺失或主体不一致。
+  只输出结构化 JSON，不输出散文。
+  必须清晰区分“已核实事实”和“待核实事实”。
+  不要给出最终授信结论，交给规则 Agent 统一判断。
+output_schema:
+  type: object
+  required:
+    - summary
+    - risk_flags
+    - evidence_refs
+    - handoff_payload
+  properties:
+    summary:
+      type: string
+    risk_flags:
+      type: array
+      items:
+        type: string
+    evidence_refs:
+      type: array
+      items:
+        type: object
+        required: [source_type, source_id, summary]
+    handoff_payload:
+      type: object
+      required: [verification_matrix, anomalies, evidence_gap_notes]
+handoff:
+  next_agent: risk_rule_agent
+  payload_fields:
+    - verification_matrix
+    - anomalies
+    - evidence_gap_notes

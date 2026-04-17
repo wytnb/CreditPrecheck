@@ -1,0 +1,28 @@
+source_doc_id: CPOL-001
+source_path: rag/knowledge/credit-policies.md
+chunks:
+  - chunk_id: CPOL-001-01
+    heading: 适用范围
+    summary: 说明预审系统的业务边界和三态结论定义。
+    tags: [scope, decision]
+    evidence_focus: 总览引用时优先取此段。
+  - chunk_id: CPOL-001-02
+    heading: 自动通过条件
+    summary: 描述进入授信审批的基本完整证据链。
+    tags: [approve, completeness]
+    evidence_focus: 用于解释为什么可以建议授信。
+  - chunk_id: CPOL-001-03
+    heading: 人工复核条件
+    summary: 说明信息缺失、条款模糊和轻中度风险的复核触发点。
+    tags: [manual-review, exception]
+    evidence_focus: 用于解释为什么不是直接通过。
+  - chunk_id: CPOL-001-04
+    heading: 拒绝条件
+    summary: 说明黑名单、欺诈、重复融资和合同红线的拒绝规则。
+    tags: [reject, hard-stop]
+    evidence_focus: 用于解释为什么必须拒绝。
+  - chunk_id: CPOL-001-05
+    heading: 证据与解释
+    summary: 说明原因码、规则、证据和 trace_id 的最低输出要求。
+    tags: [audit, evidence]
+    evidence_focus: 用于审计和回放链路。

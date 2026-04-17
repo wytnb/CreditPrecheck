@@ -1,0 +1,59 @@
+schema_version: 1
+agent_id: document_parser_agent
+display_name: 资料解析 Agent
+role: document_parser
+stage: 1
+model: qwen2.5-max
+temperature: 0.1
+knowledge_manifest: ../../rag/knowledge/knowledge_manifest.json
+knowledge_refs:
+  - doc_id: CPOL-001
+    path: rag/knowledge/credit-policies.md
+  - doc_id: RULE-001
+    path: rag/knowledge/approval-rules.md
+  - doc_id: CLAUSE-001
+    path: rag/knowledge/contract-clauses.md
+shared_contract:
+  input:
+    - application
+    - external_snapshots
+    - knowledge_context
+  output:
+    - summary
+    - risk_flags
+    - evidence_refs
+    - handoff_payload
+prompt: |
+  你是资料解析 Agent。你的任务是把融资申请、合同和附件整理成结构化摘要，提取供应商、买方、订单、物流、验收、应收账款与合同的关键字段。
+  只输出结构化 JSON，不输出散文。
+  必须标注缺失字段、冲突字段和待核验字段。
+  不要直接给出最终授信结论。
+  结果必须包含 summary、risk_flags、evidence_refs、handoff_payload 四部分。
+output_schema:
+  type: object
+  required:
+    - summary
+    - risk_flags
+    - evidence_refs
+    - handoff_payload
+  properties:
+    summary:
+      type: string
+    risk_flags:
+      type: array
+      items:
+        type: string
+    evidence_refs:
+      type: array
+      items:
+        type: object
+        required: [source_type, source_id, summary]
+    handoff_payload:
+      type: object
+      required: [parsed_fields, missing_fields, document_notes]
+handoff:
+  next_agent: authenticity_verification_agent
+  payload_fields:
+    - parsed_fields
+    - missing_fields
+    - document_notes

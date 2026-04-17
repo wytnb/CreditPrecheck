@@ -1,0 +1,105 @@
+{
+  "case_id": "RG-003",
+  "description": "Delivery exception exists and the consignee name does not match the expected buyer receiving entity.",
+  "application": {
+    "application_id": "APP-REG-003",
+    "supplier_id": "SUP-STD-003",
+    "buyer_id": "BUY-STD-003",
+    "order_id": "ORD-REG-003",
+    "shipment_id": "SHP-REG-003",
+    "receivable_id": "RCV-REG-003",
+    "requested_amount": 46000,
+    "submitted_at": "2025-03-06T13:30:00+08:00",
+    "contract_check": {
+      "contract_id": "CTR-REG-003",
+      "assignment_allowed": true,
+      "payment_term_days": 30,
+      "has_dispute_clause": true,
+      "notes": "物流签收记录与收货方名称不一致。"
+    }
+  },
+  "fixtures": {
+    "supplier_profile": {
+      "supplier_id": "SUP-STD-003",
+      "supplier_name": "Metro Fabrication",
+      "tier": "STANDARD",
+      "historical_fulfillment_rate": 0.88,
+      "historical_default_count": 1,
+      "active_since": "2021-11-01"
+    },
+    "buyer_profile": {
+      "buyer_id": "BUY-STD-003",
+      "buyer_name": "Summit Industrial Works",
+      "credit_rating": "A",
+      "registered_since": "2020-01-15"
+    },
+    "order_record": {
+      "order_id": "ORD-REG-003",
+      "supplier_id": "SUP-STD-003",
+      "buyer_id": "BUY-STD-003",
+      "order_amount": 68000,
+      "order_date": "2025-02-16",
+      "status": "CONFIRMED",
+      "is_authentic": true
+    },
+    "logistics_record": {
+      "shipment_id": "SHP-REG-003",
+      "order_id": "ORD-REG-003",
+      "status": "EXCEPTION",
+      "carrier_name": "MetroLine Express",
+      "last_event_at": "2025-02-21T16:45:00+08:00",
+      "signed_at": "2025-02-21T17:10:00+08:00",
+      "consignee_name": "Unknown Warehouse Desk"
+    },
+    "acceptance_record": {
+      "acceptance_id": "ACC-REG-003",
+      "order_id": "ORD-REG-003",
+      "status": "ACCEPTED",
+      "accepted_at": "2025-02-22T10:20:00+08:00",
+      "notes": "Acceptance captured, but signature data is suspect."
+    },
+    "receivable_record": {
+      "receivable_id": "RCV-REG-003",
+      "order_id": "ORD-REG-003",
+      "supplier_id": "SUP-STD-003",
+      "buyer_id": "BUY-STD-003",
+      "invoice_amount": 68000,
+      "due_date": "2025-05-10",
+      "status": "OPEN",
+      "financed_amount": 0
+    }
+  },
+  "expected": {
+    "decision": "REJECTED",
+    "reason_codes": [
+      "LOGISTICS_EXCEPTION",
+      "DATA_INCONSISTENT"
+    ],
+    "evidence_sources": [
+      {
+        "source_type": "logistics",
+        "source_id": "SHP-REG-003",
+        "field": "status",
+        "operator": "eq",
+        "expected": "EXCEPTION",
+        "note": "Shipment encountered an exception."
+      },
+      {
+        "source_type": "logistics",
+        "source_id": "SHP-REG-003",
+        "field": "consignee_name",
+        "operator": "ne",
+        "expected": "Summit Industrial Works Receiving",
+        "note": "Signature recipient does not match the expected receiving entity."
+      },
+      {
+        "source_type": "acceptance",
+        "source_id": "ACC-REG-003",
+        "field": "status",
+        "operator": "eq",
+        "expected": "ACCEPTED",
+        "note": "Acceptance exists, but it is not enough to override the mismatch."
+      }
+    ]
+  }
+}

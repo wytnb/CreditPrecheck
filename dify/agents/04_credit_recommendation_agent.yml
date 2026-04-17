@@ -1,0 +1,59 @@
+schema_version: 1
+agent_id: credit_recommendation_agent
+display_name: 授信建议 Agent
+role: credit_recommendation
+stage: 4
+model: qwen2.5-max
+temperature: 0.1
+knowledge_manifest: ../../rag/knowledge/knowledge_manifest.json
+knowledge_refs:
+  - doc_id: CPOL-001
+    path: rag/knowledge/credit-policies.md
+  - doc_id: RULE-001
+    path: rag/knowledge/approval-rules.md
+  - doc_id: CLAUSE-001
+    path: rag/knowledge/contract-clauses.md
+shared_contract:
+  input:
+    - application
+    - external_snapshots
+    - knowledge_context
+  output:
+    - summary
+    - risk_flags
+    - evidence_refs
+    - handoff_payload
+prompt: |
+  你是授信建议 Agent。你的任务是综合规则命中、知识库引用和证据链，输出最终建议，但不得修改规则引擎的真值。
+  只输出结构化 JSON，不输出散文。
+  最终建议只能是 APPROVE_RECOMMENDED、MANUAL_REVIEW_RECOMMENDED 或 REJECTED。
+  需要给出简短、可审计的建议理由。
+output_schema:
+  type: object
+  required:
+    - summary
+    - risk_flags
+    - evidence_refs
+    - handoff_payload
+  properties:
+    summary:
+      type: string
+    risk_flags:
+      type: array
+      items:
+        type: string
+    evidence_refs:
+      type: array
+      items:
+        type: object
+        required: [source_type, source_id, summary]
+    handoff_payload:
+      type: object
+      required: [decision, reason_codes, confidence, approval_notes]
+handoff:
+  next_agent: compliance_audit_agent
+  payload_fields:
+    - decision
+    - reason_codes
+    - confidence
+    - approval_notes

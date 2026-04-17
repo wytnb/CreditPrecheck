@@ -1,0 +1,44 @@
+[
+  {
+    "acceptance_id": "ACC-001",
+    "order_id": "ORD-001",
+    "status": "ACCEPTED",
+    "accepted_at": "2026-03-31T10:00:00+08:00",
+    "notes": "Warehouse acceptance completed and signed by buyer."
+  },
+  {
+    "acceptance_id": "ACC-002",
+    "order_id": "ORD-002",
+    "status": "MISSING",
+    "accepted_at": null,
+    "notes": "Acceptance record not returned by buyer system."
+  },
+  {
+    "acceptance_id": "ACC-003",
+    "order_id": "ORD-003",
+    "status": "PENDING",
+    "accepted_at": null,
+    "notes": "Acceptance review still pending at the buyer."
+  },
+  {
+    "acceptance_id": "ACC-004",
+    "order_id": "ORD-004",
+    "status": "ACCEPTED",
+    "accepted_at": "2026-02-19T09:40:00+08:00",
+    "notes": "Accepted but receivable later became overdue."
+  },
+  {
+    "acceptance_id": "ACC-005",
+    "order_id": "ORD-005",
+    "status": "ACCEPTED",
+    "accepted_at": "2026-03-08T11:05:00+08:00",
+    "notes": "Accepted against a suspicious order trace."
+  },
+  {
+    "acceptance_id": "ACC-006",
+    "order_id": "ORD-006",
+    "status": "REJECTED",
+    "accepted_at": null,
+    "notes": "Buyer-side acceptance rejected because consignee details do not match."
+  }
+]

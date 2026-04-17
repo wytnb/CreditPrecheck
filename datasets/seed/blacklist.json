@@ -1,0 +1,29 @@
+[
+  {
+    "entity_id": "SUP-003",
+    "entity_type": "SUPPLIER",
+    "entity_name": "Shunlong Trading Co",
+    "reason_code": "SUPPLIER_FRAUD_ALERT",
+    "listed_at": "2025-11-01",
+    "status": "ACTIVE",
+    "notes": "Repeated authenticity and fulfillment anomalies."
+  },
+  {
+    "entity_id": "BUY-003",
+    "entity_type": "BUYER",
+    "entity_name": "Riverbank Logistics",
+    "reason_code": "BUYER_CREDIT_STOP",
+    "listed_at": "2025-10-15",
+    "status": "ACTIVE",
+    "notes": "Buyer credit line suspended by the core enterprise."
+  },
+  {
+    "entity_id": "WH-007",
+    "entity_type": "CONSIGNEE",
+    "entity_name": "Jade Harbor Warehouse",
+    "reason_code": "CONSIGNEE_SIGNATURE_FRAUD",
+    "listed_at": "2025-12-12",
+    "status": "ACTIVE",
+    "notes": "Signature mismatch and repeated delivery disputes."
+  }
+]

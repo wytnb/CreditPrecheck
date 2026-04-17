@@ -1,0 +1,58 @@
+schema_version: 1
+agent_id: risk_rule_agent
+display_name: 风险规则 Agent
+role: risk_rule
+stage: 3
+model: qwen2.5-max
+temperature: 0.1
+knowledge_manifest: ../../rag/knowledge/knowledge_manifest.json
+knowledge_refs:
+  - doc_id: CPOL-001
+    path: rag/knowledge/credit-policies.md
+  - doc_id: RULE-001
+    path: rag/knowledge/approval-rules.md
+  - doc_id: FRAUD-001
+    path: rag/knowledge/fraud-cases.md
+shared_contract:
+  input:
+    - application
+    - external_snapshots
+    - knowledge_context
+  output:
+    - summary
+    - risk_flags
+    - evidence_refs
+    - handoff_payload
+prompt: |
+  你是风险规则 Agent。你的任务是把核验事实映射到确定性规则和原因码，判断当前申请应建议授信、人工复核还是拒绝。
+  只输出结构化 JSON，不输出散文。
+  必须明确列出命中的规则、未命中的关键规则和原因码。
+  不要省略边界情况，也不要把解释写成空泛建议。
+output_schema:
+  type: object
+  required:
+    - summary
+    - risk_flags
+    - evidence_refs
+    - handoff_payload
+  properties:
+    summary:
+      type: string
+    risk_flags:
+      type: array
+      items:
+        type: string
+    evidence_refs:
+      type: array
+      items:
+        type: object
+        required: [source_type, source_id, summary]
+    handoff_payload:
+      type: object
+      required: [matched_rules, reason_codes, decision_candidates]
+handoff:
+  next_agent: credit_recommendation_agent
+  payload_fields:
+    - matched_rules
+    - reason_codes
+    - decision_candidates

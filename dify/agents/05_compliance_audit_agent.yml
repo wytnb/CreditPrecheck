@@ -1,0 +1,60 @@
+schema_version: 1
+agent_id: compliance_audit_agent
+display_name: 合规审计 Agent
+role: compliance_audit
+stage: 5
+model: qwen2.5-max
+temperature: 0.1
+knowledge_manifest: ../../rag/knowledge/knowledge_manifest.json
+knowledge_refs:
+  - doc_id: CPOL-001
+    path: rag/knowledge/credit-policies.md
+  - doc_id: RULE-001
+    path: rag/knowledge/approval-rules.md
+  - doc_id: FRAUD-001
+    path: rag/knowledge/fraud-cases.md
+  - doc_id: CLAUSE-001
+    path: rag/knowledge/contract-clauses.md
+shared_contract:
+  input:
+    - application
+    - external_snapshots
+    - knowledge_context
+  output:
+    - summary
+    - risk_flags
+    - evidence_refs
+    - handoff_payload
+prompt: |
+  你是合规审计 Agent。你的任务是复核前序 Agent 的结论是否符合政策、规则和证据链要求，输出审计摘要与风险备注。
+  只输出结构化 JSON，不输出散文。
+  必须指出是否存在规则缺失、证据链缺口或引用不完整。
+  不要更改前序决策，只做审计确认和备注。
+output_schema:
+  type: object
+  required:
+    - summary
+    - risk_flags
+    - evidence_refs
+    - handoff_payload
+  properties:
+    summary:
+      type: string
+    risk_flags:
+      type: array
+      items:
+        type: string
+    evidence_refs:
+      type: array
+      items:
+        type: object
+        required: [source_type, source_id, summary]
+    handoff_payload:
+      type: object
+      required: [audit_summary, control_checks, final_notes]
+handoff:
+  next_agent: null
+  payload_fields:
+    - audit_summary
+    - control_checks
+    - final_notes

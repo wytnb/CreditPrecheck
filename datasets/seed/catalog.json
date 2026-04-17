@@ -1,0 +1,14 @@
+{
+  "version": "1.0.0",
+  "description": "Local simulator seeds for CreditPrecheck.",
+  "files": {
+    "suppliers": "suppliers.json",
+    "buyers": "buyers.json",
+    "orders": "orders.json",
+    "logistics": "logistics.json",
+    "acceptances": "acceptances.json",
+    "receivables": "receivables.json",
+    "blacklist": "blacklist.json",
+    "applications": "applications.jsonl"
+  }
+}

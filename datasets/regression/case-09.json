@@ -1,0 +1,104 @@
+{
+  "case_id": "RG-009",
+  "description": "Supplier performance is weak enough to require manual review even though the transaction is otherwise complete.",
+  "application": {
+    "application_id": "APP-REG-009",
+    "supplier_id": "SUP-WL-009",
+    "buyer_id": "BUY-STD-009",
+    "order_id": "ORD-REG-009",
+    "shipment_id": "SHP-REG-009",
+    "receivable_id": "RCV-REG-009",
+    "requested_amount": 39000,
+    "submitted_at": "2025-03-12T10:35:00+08:00",
+    "contract_check": {
+      "contract_id": "CTR-REG-009",
+      "assignment_allowed": true,
+      "payment_term_days": 60,
+      "has_dispute_clause": true,
+      "notes": "Supplier quality history is weak."
+    }
+  },
+  "fixtures": {
+    "supplier_profile": {
+      "supplier_id": "SUP-WL-009",
+      "supplier_name": "Redwood Industrial Services",
+      "tier": "WATCHLIST",
+      "historical_fulfillment_rate": 0.62,
+      "historical_default_count": 3,
+      "active_since": "2018-02-28"
+    },
+    "buyer_profile": {
+      "buyer_id": "BUY-STD-009",
+      "buyer_name": "Silverlake Energy",
+      "credit_rating": "A",
+      "registered_since": "2018-07-03"
+    },
+    "order_record": {
+      "order_id": "ORD-REG-009",
+      "supplier_id": "SUP-WL-009",
+      "buyer_id": "BUY-STD-009",
+      "order_amount": 58000,
+      "order_date": "2025-03-01",
+      "status": "CONFIRMED",
+      "is_authentic": true
+    },
+    "logistics_record": {
+      "shipment_id": "SHP-REG-009",
+      "order_id": "ORD-REG-009",
+      "status": "DELIVERED",
+      "carrier_name": "MidStream Freight",
+      "last_event_at": "2025-03-05T14:10:00+08:00",
+      "signed_at": "2025-03-05T14:50:00+08:00",
+      "consignee_name": "Silverlake Energy Receiving"
+    },
+    "acceptance_record": {
+      "acceptance_id": "ACC-REG-009",
+      "order_id": "ORD-REG-009",
+      "status": "ACCEPTED",
+      "accepted_at": "2025-03-06T09:05:00+08:00",
+      "notes": "Complete, but supplier is on watchlist."
+    },
+    "receivable_record": {
+      "receivable_id": "RCV-REG-009",
+      "order_id": "ORD-REG-009",
+      "supplier_id": "SUP-WL-009",
+      "buyer_id": "BUY-STD-009",
+      "invoice_amount": 58000,
+      "due_date": "2025-06-10",
+      "status": "OPEN",
+      "financed_amount": 0
+    }
+  },
+  "expected": {
+    "decision": "MANUAL_REVIEW_RECOMMENDED",
+    "reason_codes": [
+      "SUPPLIER_POOR_PERFORMANCE"
+    ],
+    "evidence_sources": [
+      {
+        "source_type": "supplier",
+        "source_id": "SUP-WL-009",
+        "field": "historical_fulfillment_rate",
+        "operator": "lt",
+        "expected": 0.7,
+        "note": "Fulfillment rate is too low for auto approval."
+      },
+      {
+        "source_type": "supplier",
+        "source_id": "SUP-WL-009",
+        "field": "historical_default_count",
+        "operator": "gte",
+        "expected": 3,
+        "note": "Repeated defaults justify manual review."
+      },
+      {
+        "source_type": "supplier",
+        "source_id": "SUP-WL-009",
+        "field": "tier",
+        "operator": "eq",
+        "expected": "WATCHLIST",
+        "note": "Watchlist tier should not pass through automatically."
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+source_doc_id: CLAUSE-001
+source_path: rag/knowledge/contract-clauses.md
+chunks:
+  - chunk_id: CLAUSE-001-01
+    heading: 应收账款转让条款
+    summary: 识别禁止转让、需同意转让和通知义务等约束。
+    tags: [assignment, transfer]
+    evidence_focus: 用于判定能否进行债权转让融资。
+  - chunk_id: CLAUSE-001-02
+    heading: 付款期限条款
+    summary: 识别过长付款期限、分期付款和额外确认条件。
+    tags: [payment-terms, tenor]
+    evidence_focus: 用于判断现金回收期限风险。
+  - chunk_id: CLAUSE-001-03
+    heading: 争议与抵销条款
+    summary: 识别争议暂停付款、抵销权和单方解除权。
+    tags: [dispute, setoff]
+    evidence_focus: 用于判断可回收性是否下降。
+  - chunk_id: CLAUSE-001-04
+    heading: 违约与通知条款
+    summary: 识别逾期通知、违约赔付和书面变更要求。
+    tags: [default, notice]
+    evidence_focus: 用于判断补救和通知成本。
+  - chunk_id: CLAUSE-001-05
+    heading: 风险解释要求
+    summary: 规定合同判断必须绑定条款位置与结论摘要。
+    tags: [audit, citation]
+    evidence_focus: 用于审计与回放引用。
